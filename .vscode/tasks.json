@@ -7,7 +7,7 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/TrieConsole.csproj",
+                "${workspaceFolder}/TrieConsole/TrieConsole.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -19,7 +19,7 @@
             "type": "process",
             "args": [
                 "publish",
-                "${workspaceFolder}/TrieConsole.csproj",
+                "${workspaceFolder}/TrieConsole/TrieConsole.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -32,7 +32,7 @@
             "args": [
                 "watch",
                 "run",
-                "${workspaceFolder}/TrieConsole.csproj",
+                "${workspaceFolder}/TrieConsole/TrieConsole.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -42,7 +42,7 @@
             "label": "build",
             "command": "dotnet",
             "type": "shell",
-            "args": ["build", "/mnt/c/Users/Peter/source/repos/TrieConsole/trie-console/TrieConsole/TrieConsole.csproj"],
+            "args": ["build", "/mnt/c/Users/Peter/source/repos/trie-console/TrieConsole/TrieConsole.csproj"],
             "options": {
               "shell": {
                 "executable": "bash.exe",

@@ -10,9 +10,9 @@
             "request": "launch",
             "preLaunchTask": "build",
             // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/bin/Debug/net5.0/TrieConsole.dll",
+            "program": "${workspaceFolder}/TrieConsole/bin/Debug/net11.0/TrieConsole.dll",
             "args": [],
-            "cwd": "${workspaceFolder}",
+            "cwd": "${workspaceFolder}/TrieConsole/bin/Debug/net11.0",
             // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
             "console": "integratedTerminal",
             "stopAtEntry": false
@@ -22,8 +22,8 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "/mnt/c/Users/Peter/source/repos/TrieConsole/trie-console/TrieConsole/bin/Debug/net5.0/TrieConsole.dll",
-            "cwd": "/mnt/c/Users/Peter/source/repos/TrieConsole/trie-console/TrieConsole",
+            "program": "/mnt/c/Users/Peter/source/repos/trie-console/TrieConsole/bin/Debug/net11.0/TrieConsole.dll",
+            "cwd": "/mnt/c/Users/Peter/source/repos/trie-console/TrieConsole/bin/Debug/net11.0",
             "console": "integratedTerminal",
             "pipeTransport": {
               "pipeCwd": "${workspaceRoot}",
@@ -32,7 +32,7 @@
               "debuggerPath": "~/vsdbg/vsdbg"
             },
             "sourceFileMap": {
-              "/mnt/c/Users/Peter/source/repos/TrieConsole/trie-console/TrieConsole": "C:\\Users\\Peter\\source\\repos\\TrieConsole\\trie-console\\TrieConsole"
+              "/mnt/c/Users/Peter/source/repos/trie-console/TrieConsole": "C:\\Users\\Peter\\source\\repos\\trie-console\\TrieConsole"
             },
             "stopAtEntry": false
         },
