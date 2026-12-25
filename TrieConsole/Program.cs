@@ -1,9 +1,6 @@
-﻿using System;
-using System.IO;
-using System.Text;
+﻿using System.Text;
 using System.Diagnostics;
 using System.Reflection;
-using System.Linq;
 
 namespace TrieConsole
 {
