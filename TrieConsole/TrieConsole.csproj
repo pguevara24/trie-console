@@ -5,4 +5,10 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="Files\book-war-and-peace.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

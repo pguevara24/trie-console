@@ -1,6 +1,7 @@
-﻿using System.Text;
-using System.Diagnostics;
-using System.Reflection;
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Text;
 
 namespace TrieConsole
 {
@@ -41,21 +42,7 @@ namespace TrieConsole
 
         private static string ReadFileText()
         {
-            string workingDirectory;
-            string textFile;
-
-            if (Debugger.IsAttached)
-            {
-                workingDirectory = Environment.CurrentDirectory;
-
-                textFile = Directory.GetParent(workingDirectory).Parent.Parent.FullName + @"\Files\book-war-and-peace.txt";
-            }
-            else
-            {
-                workingDirectory = Path.GetFullPath(Assembly.GetExecutingAssembly().Location);
-
-                textFile = Directory.GetParent(workingDirectory).Parent.Parent.Parent.FullName + "/Files/book-war-and-peace.txt";
-            }
+            string textFile = Path.Combine(AppContext.BaseDirectory, "Files", "book-war-and-peace.txt");
 
             StringBuilder sb = new();
 
@@ -110,7 +97,10 @@ namespace TrieConsole
                 return;
             }
 
-            Console.Clear();
+            if (!Console.IsOutputRedirected)
+            {
+                Console.Clear();
+            }
 
             // get count of word occurrences in the trie
             ReadNodeCounts(_root, string.Empty, 1);
@@ -120,7 +110,10 @@ namespace TrieConsole
             Console.WriteLine("Press return to exit");
             Console.ResetColor();
 
-            Console.ReadLine();
+            if (!Console.IsInputRedirected)
+            {
+                Console.ReadLine();
+            }
         }
 
         private static int ReadNodeCounts(Trie node, string word, int printCount)
@@ -204,11 +197,14 @@ namespace TrieConsole
                 Console.WriteLine("Press enter to view next batch or esc to exit");
                 Console.ResetColor();
 
-                ConsoleKeyInfo info = Console.ReadKey(true);
-
-                if (info.Key == ConsoleKey.Escape)
+                if (!Console.IsInputRedirected)
                 {
-                    Environment.Exit(0);
+                    ConsoleKeyInfo info = Console.ReadKey(true);
+
+                    if (info.Key == ConsoleKey.Escape)
+                    {
+                        Environment.Exit(0);
+                    }
                 }
             }
         }
