@@ -23,12 +23,13 @@ namespace TrieConsole
             if (!string.IsNullOrEmpty(str))
             {
                 string[] arrStr = str.Split(" ");
+                
                 _root = new Trie();
 
                 // insert nodes into trie
                 foreach (string strSplit in arrStr)
                 {
-                    _root = InsertNodes(_root, new string([.. strSplit.Where(Char.IsLetter)]).ToLowerInvariant());
+                    _root = InsertNodes(_root, new string([.. strSplit.Where(char.IsLetter)]).ToLowerInvariant());
                 }
 
                 return;
@@ -136,9 +137,9 @@ namespace TrieConsole
 
                 foreach (char currLetter in node.DicAlphabet.Keys)
                 {
-                    var nextTrie = node.DicAlphabet[currLetter];
+                    Trie nextTrie = node.DicAlphabet[currLetter];
 
-                    printCount = ReadNodeCounts(nextTrie, word + currLetter.ToString(), printCount);
+                    printCount = ReadNodeCounts(nextTrie, word + currLetter, printCount);
                 }
             }
 
@@ -163,8 +164,8 @@ namespace TrieConsole
             Console.Write(word);
             Console.ResetColor();
 
-            var message = $" appears { wordCount } { timesDisplayMsg }";
-            var padding = colWidth - (word.Length + message.Length);
+            string message = $" appears { wordCount } { timesDisplayMsg }";
+            int padding = colWidth - (word.Length + message.Length);
 
             if (printCount % cols != 0 && padding > 0)
             {
@@ -178,22 +179,26 @@ namespace TrieConsole
 
             Console.Write(printCount % cols == 0 ? $"{message}\n" : $"{message}\t");
 
-            if (printCount % batchSize == 0)
+            if (printCount % batchSize != 0)
             {
-                Console.WriteLine("");
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.WriteLine("Press enter to view next batch or esc to exit");
-                Console.ResetColor();
+                return;
+            }
+            
+            Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("Press enter to view next batch or esc to exit");
+            Console.ResetColor();
 
-                if (!Console.IsInputRedirected)
-                {
-                    ConsoleKeyInfo info = Console.ReadKey(true);
+            if (Console.IsInputRedirected)
+            {
+                return;
+            }
+            
+            ConsoleKeyInfo info = Console.ReadKey(true);
 
-                    if (info.Key == ConsoleKey.Escape)
-                    {
-                        Environment.Exit(0);
-                    }
-                }
+            if (info.Key == ConsoleKey.Escape)
+            {
+                Environment.Exit(0);
             }
         }
     }
