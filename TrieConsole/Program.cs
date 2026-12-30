@@ -28,7 +28,7 @@ namespace TrieConsole
                 // insert nodes into trie
                 foreach (string strSplit in arrStr)
                 {
-                    _root = InsertNodes(_root, new string(strSplit.Where(Char.IsLetter).ToArray()).ToLower());
+                    _root = InsertNodes(_root, new string([.. strSplit.Where(Char.IsLetter)]).ToLower());
                 }
 
                 return;
