@@ -7,7 +7,7 @@ namespace TrieConsole
 {
     public static class Program
     {
-        private static Trie _root = null;
+        private static Trie _root;
 
         public static void Main()
         {
@@ -28,7 +28,7 @@ namespace TrieConsole
                 // insert nodes into trie
                 foreach (string strSplit in arrStr)
                 {
-                    _root = InsertNodes(_root, new string([.. strSplit.Where(Char.IsLetter)]).ToLower());
+                    _root = InsertNodes(_root, new string([.. strSplit.Where(Char.IsLetter)]).ToLowerInvariant());
                 }
 
                 return;
@@ -49,10 +49,9 @@ namespace TrieConsole
             if (File.Exists(textFile))
             {
                 using StreamReader sr = File.OpenText(textFile);
-                string line;
 
                 // Read line by line
-                while ((line = sr.ReadLine()) != null)
+                while (sr.ReadLine() is { } line)
                 {
                     sb.Append(line + " ");
                 }
@@ -118,8 +117,6 @@ namespace TrieConsole
 
         private static int ReadNodeCounts(Trie node, string word, int printCount)
         {
-            Trie nextTrie;
-
             // base case to print out count of word occurrences for leaf node
             if (node.DicAlphabet.Count == 0)
             {
@@ -139,7 +136,7 @@ namespace TrieConsole
 
                 foreach (char currLetter in node.DicAlphabet.Keys)
                 {
-                    nextTrie = node.DicAlphabet[currLetter];
+                    var nextTrie = node.DicAlphabet[currLetter];
 
                     printCount = ReadNodeCounts(nextTrie, word + currLetter.ToString(), printCount);
                 }
@@ -150,14 +147,12 @@ namespace TrieConsole
 
         private static void PrintWordCount(string word, int wordCount, int printCount)
         {
-            const int BATCH_SIZE = 300;
-            const int COLS = 3;
-            const int COL_WIDTH = 50;
-            const int WORD_COUNT_MAX_ADD_TAB = 1000;
+            const int batchSize = 300;
+            const int cols = 3;
+            const int colWidth = 50;
+            const int wordCountMaxAddTab = 1000;
 
             string timesDisplayMsg = "times";
-            string message;
-            int padding;
 
             if (wordCount == 1)
             {
@@ -168,29 +163,22 @@ namespace TrieConsole
             Console.Write(word);
             Console.ResetColor();
 
-            message = $" appears { wordCount } { timesDisplayMsg }";
-            padding = COL_WIDTH - (word.Length + message.Length);
+            var message = $" appears { wordCount } { timesDisplayMsg }";
+            var padding = colWidth - (word.Length + message.Length);
 
-            if (printCount % COLS != 0 && padding > 0)
+            if (printCount % cols != 0 && padding > 0)
             {
                 message = message.PadRight(padding);
             }
 
-            if (printCount % COLS != 0 && wordCount > WORD_COUNT_MAX_ADD_TAB)
+            if (printCount % cols != 0 && wordCount > wordCountMaxAddTab)
             {
                 message += "\t";
             }
 
-            if (printCount % COLS == 0)
-            {
-                Console.Write($"{ message }\n");
-            }
-            else
-            {
-                Console.Write($"{ message }\t");
-            }
+            Console.Write(printCount % cols == 0 ? $"{message}\n" : $"{message}\t");
 
-            if (printCount % BATCH_SIZE == 0)
+            if (printCount % batchSize == 0)
             {
                 Console.WriteLine("");
                 Console.ForegroundColor = ConsoleColor.Blue;
