@@ -23,7 +23,7 @@ namespace TrieConsole
             if (!string.IsNullOrEmpty(str))
             {
                 string[] arrStr = str.Split(" ");
-                
+
                 _root = new Trie();
 
                 // insert nodes into trie
@@ -183,7 +183,7 @@ namespace TrieConsole
             {
                 return;
             }
-            
+
             Console.WriteLine();
             Console.ForegroundColor = ConsoleColor.Blue;
             Console.WriteLine("Press enter to view next batch or esc to exit");
@@ -193,7 +193,7 @@ namespace TrieConsole
             {
                 return;
             }
-            
+
             ConsoleKeyInfo info = Console.ReadKey(true);
 
             if (info.Key == ConsoleKey.Escape)
